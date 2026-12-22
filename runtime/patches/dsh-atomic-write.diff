@@ -85,7 +85,7 @@
 +	const owner = recordOwner(snapshot.record);
 +	if (owner === void 0) return age >= ABANDONED_LOCK_MS;
 +	if (claim && age < ABANDONED_LOCK_MS) return false;
-+	if (owner.identity === void 0 && age >= LEGACY_LOCK_MS) return true;
++	if ((owner.identity === void 0 && age >= LEGACY_LOCK_MS) || (owner.identity === "-" && age >= ABANDONED_LOCK_MS)) return true;
 +	if (owner.identity !== void 0 && owner.identity !== "-") {
 +		const [boot, start] = owner.identity.split(":");
 +		const currentBoot = await bootIdentity();
